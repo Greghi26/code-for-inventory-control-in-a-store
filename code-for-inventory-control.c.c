@@ -20,7 +20,7 @@ int main()
         printf("3. Registrar quantidade atual em estoque\n");
         printf("4. Listar todos os produtos(resumo)\n");
         printf("5. Exibir ficha completa de um produto\n");
-        printf("6. EstatÌsticas em estoque\n");
+        printf("6. Estat√≠sticas em estoque\n");
         printf("7. Ranking(Top 5 produtos com maior estoque)\n");
         printf("8. Sair\n");
         printf("============================================\n");
@@ -33,7 +33,7 @@ int main()
             printf("=====================CADASTRAR PRODUTOS=====================\n");
             if(x >= 40)
             {
-                printf("ESTOQUE CHEIO (m·ximo de 40 produtos)\n");
+                printf("ESTOQUE CHEIO (m√°ximo de 40 produtos)\n");
             }
             else
             {
@@ -41,10 +41,10 @@ int main()
                 while(validar==0)
                 {
                     printf("Quantos produtos deseja cadastrar (1 a %d)? ", 40-x);
-                    scanf("%d", &q);// lÍ a quantidade de produtos a cadastrar
+                    scanf("%d", &q);// l√™ a quantidade de produtos a cadastrar
                     if(q < 1 || q > 40-x)
                     {
-                        printf("QUANTIDADE INV¡LIDA\n");
+                        printf("QUANTIDADE INV√ÅLIDA\n");
                     }
                     else
                     {
@@ -61,16 +61,16 @@ int main()
                         scanf("%d", &id[x]);
                         if(id[x] <= 0) // id deve ser positivo
                         {
-                            printf("ID INV¡LIDO\n");
+                            printf("ID INV√ÅLIDO\n");
                         }
                         else
                         {
                             validar=1;
                             for(j=0; j<x; j++)
                             {
-                                if(id[x] == id[j]) // id deve ser ˙nico
+                                if(id[x] == id[j]) // id deve ser √∫nico
                                 {
-                                    printf("ID J¡ CADASTRADO\n");
+                                    printf("ID J√Å CADASTRADO\n");
                                     validar=0;
                                     j=x; //para sair do for
                                 }
@@ -83,20 +83,20 @@ int main()
                     {
                         printf("Insira o nome do produto: ");
                         gets(nome[x]);
-                        if(strlen(nome[x]) == 0) //nome n„o pode ser vazio
+                        if(strlen(nome[x]) == 0) //nome n√£o pode ser vazio
                         {
-                            printf("NOME INV¡LIDO\n");
+                            printf("NOME INV√ÅLIDO\n");
                         }
                         else
                         {
                             validar=1;
                             for(j=0; j<x; j++)
                             {
-                                if(strcmp(nome[x], nome[j]) == 0)//compara o nome escolhido com os outros nomes j· digitados
+                                if(strcmp(nome[x], nome[j]) == 0)//compara o nome escolhido com os outros nomes j√° digitados
                                 {
-                                    printf("NOME J¡ CADASTRADO\n");
+                                    printf("NOME J√Å CADASTRADO\n");
                                     validar=0;
-                                    j=x;//iguala ao x para sair do laÁo
+                                    j=x;//iguala ao x para sair do la√ßo
                                 }
                             }
                         }
@@ -104,26 +104,26 @@ int main()
                     validar=0;
                     while(validar==0)
                     {
-                        printf("Insira o preÁo do produto: ");
+                        printf("Insira o pre√ßo do produto: ");
                         scanf("%f", &preco[x]);
                         if(preco[x] <= 0)
                         {
-                            printf("PRE«O INV¡LIDO\n");
+                            printf("PRE√áO INV√ÅLIDO\n");
                         }
                         else
                         {
-                            validar=1;//sai do laÁo
+                            validar=1;//sai do la√ßo
                         }
                     }
                     getchar(); // limpa o \n deixado pelo scanf
                     validar=0;
                     while(validar==0)
                     {
-                        printf("Insira a categoria do produto (ex.: Alimento, Vestu·rio, EletrÙnico, Outro): ");
+                        printf("Insira a categoria do produto (ex.: Alimento, Vestu√°rio, Eletr√¥nico, Outro): ");
                         gets(categoria[x]);
-                        if(strlen(categoria[x]) == 0)//categoria n„o pode ser vazia
+                        if(strlen(categoria[x]) == 0)//categoria n√£o pode ser vazia
                         {
-                            printf("CATEGORIA INV¡LIDA\n");
+                            printf("CATEGORIA INV√ÅLIDA\n");
                         }
                         else
                         {
@@ -132,10 +132,10 @@ int main()
                     }
                     for(j=0; j<4; j++)
                     {
-                        entradamensal[x][j] = -1; // -1 = entrada n„o lanÁada
+                        entradamensal[x][j] = -1; // -1 = entrada n√£o lan√ßada
                     }
                     estoqueatual[x] = 0;
-                    x++;//x = n˙mero referente a um produto. !DIFERENTE DO C”DIGO!
+                    x++;//x = n√∫mero referente a um produto. !DIFERENTE DO C√ìDIGO!
                 }
                 printf("\nProduto(s) cadastrado(s) com sucesso!\n");
             }
@@ -158,7 +158,7 @@ int main()
                 }
                 if(pos == -1)
                 {
-                    printf("Produto n„o encontrado\n");
+                    printf("Produto n√£o encontrado\n");
                     continuar = 'gabrieleenzo';
                     while(continuar != 's' && continuar != 'n')
                     {
@@ -177,13 +177,13 @@ int main()
                         }
                         else
                         {
-                            printf("\nResposta inv·lida. Responda apanas com 's' ou 'n'\n");
+                            printf("\nResposta inv√°lida. Responda apanas com 's' ou 'n'\n");
                         }
                     }
                 }
-                else if(entradamensal[pos][0] != -1) // mÍs 1 j· lanÁado, ent„o as entradas j· foram registradas
+                else if(entradamensal[pos][0] != -1) // m√™s 1 j√° lan√ßado, ent√£o as entradas j√° foram registradas
                 {
-                    printf("As entradas deste produto j· foram registradas\n");
+                    printf("As entradas deste produto j√° foram registradas\n");
                     validar=1;
                 }
                 else
@@ -194,11 +194,11 @@ int main()
                         validar=0;
                         while(validar==0)
                         {
-                            printf("Insira a entrada do mÍs %d (0 a 10.000): ", j+1);
+                            printf("Insira a entrada do m√™s %d (0 a 10.000): ", j+1);
                             scanf("%d", &entradamensal[pos][j]);
                             if(entradamensal[pos][j] < 0 || entradamensal[pos][j] > 10000)
                             {
-                                printf("VALOR INV¡LIDO\n");
+                                printf("VALOR INV√ÅLIDO\n");
                                 validar=0;
                             }
                             else
@@ -223,14 +223,14 @@ int main()
                 pos = -1;
                 for(i=0; i<x; i++)
                 {
-                    if(idconsulta == id[i])//consulta se o id digitado È igual a um j· existente
+                    if(idconsulta == id[i])//consulta se o id digitado √© igual a um j√° existente
                     {
                         pos = i;
                     }
                 }
                 if(pos == -1)
                 {
-                    printf("Produto n„o encontrado\n");
+                    printf("Produto n√£o encontrado\n");
                     continuar = 'gabrieleenzo';
                     while(continuar != 's' && continuar != 'n')
                     {
@@ -247,7 +247,7 @@ int main()
                         }
                         else
                         {
-                            printf("\nResposta inv·lida. Responda apanas com 's' ou 'n'\n");
+                            printf("\nResposta inv√°lida. Responda apanas com 's' ou 'n'\n");
                         }
                     }
                 }
@@ -261,7 +261,7 @@ int main()
                         scanf("%d", &estoqueatual[pos]);
                         if(estoqueatual[pos] < 0 || estoqueatual[pos] > 10000)
                         {
-                            printf("VALOR INV¡LIDO\n");
+                            printf("VALOR INV√ÅLIDO\n");
                         }
                         else
                         {
@@ -289,7 +289,7 @@ int main()
                     {
                         if(entradamensal[i][j] == -1)
                         {
-                            completo = 0; // alguma entrada n„o foi lanÁada
+                            completo = 0; // alguma entrada n√£o foi lan√ßada
                         }
                         else
                         {
@@ -297,15 +297,15 @@ int main()
                         }
                     }
 
-                    printf("\nID: %d | Nome: %s | Categoria: %s | PreÁo: R$ %.2f | Estoque: %d | ", id[i], nome[i], categoria[i], preco[i], estoqueatual[i]);
+                    printf("\nID: %d | Nome: %s | Categoria: %s | Pre√ßo: R$ %.2f | Estoque: %d | ", id[i], nome[i], categoria[i], preco[i], estoqueatual[i]);
 
                     if(completo == 0)
                     {
-                        printf("Total de entradas: INCOMPLETO | SituaÁ„o: SEM HIST”RICO\n");
+                        printf("Total de entradas: INCOMPLETO | Situa√ß√£o: SEM HIST√ìRICO\n");
                     }
                     else
                     {
-                        printf("Total de entradas: %d | SituaÁ„o: ", total);
+                        printf("Total de entradas: %d | Situa√ß√£o: ", total);
                         if(estoqueatual[i] >= 10)
                         {
                             printf("ESTOQUE NORMAL\n");
@@ -339,7 +339,7 @@ int main()
                 }
                 if(pos == -1)
                 {
-                    printf("Produto n„o encontrado\n");
+                    printf("Produto n√£o encontrado\n");
                     continuar = 'gabrieleenzo';
                     while(continuar != 's' && continuar != 'n')
                     {
@@ -356,7 +356,7 @@ int main()
                         }
                         else
                         {
-                            printf("\nResposta inv·lida. Responda apanas com 's' ou 'n'\n");
+                            printf("\nResposta inv√°lida. Responda apanas com 's' ou 'n'\n");
                         }
                     }
                 }
@@ -365,33 +365,33 @@ int main()
                 {
                     completo = 1;
                     total = 0;
-                    printf("\nID: %d\nNome: %s\nCategoria: %s\nPreÁo: R$ %.2f\n", id[pos], nome[pos], categoria[pos], preco[pos]);
+                    printf("\nID: %d\nNome: %s\nCategoria: %s\nPre√ßo: R$ %.2f\n", id[pos], nome[pos], categoria[pos], preco[pos]);
                     for(j=0; j<4; j++)
                     {
                         if(entradamensal[pos][j] == -1)
                         {
-                            printf("MÍs %d: n„o lanÁado\n", j+1);
+                            printf("M√™s %d: n√£o lan√ßado\n", j+1);
                             completo = 0;
                         }
                         else
                         {
-                            printf("MÍs %d: %d unidades\n", j+1, entradamensal[pos][j]);
+                            printf("M√™s %d: %d unidades\n", j+1, entradamensal[pos][j]);
                             total = total + entradamensal[pos][j];
                         }
                     }
                     if(completo == 0)
                     {
-                        printf("Total de entradas no perÌodo: INCOMPLETO\n");
+                        printf("Total de entradas no per√≠odo: INCOMPLETO\n");
                     }
                     else
                     {
-                        printf("Total de entradas no perÌodo: %d\n", total);
+                        printf("Total de entradas no per√≠odo: %d\n", total);
                     }
                     printf("Quantidade em estoque: %d\n", estoqueatual[pos]);
-                    printf("SituaÁ„o: ");
+                    printf("Situa√ß√£o: ");
                     if(completo == 0)
                     {
-                        printf("SEM HIST”RICO\n");
+                        printf("SEM HIST√ìRICO\n");
                     }
                     else if(estoqueatual[pos] >= 10)
                     {
@@ -411,7 +411,7 @@ int main()
             break;
 
         case 6:
-            printf("=====VOC  ESCOLHEU MOSTRAR ESTATÕSTICAS DO ESTOQUE==========\n");
+            printf("=====VOC√ä ESCOLHEU MOSTRAR ESTAT√çSTICAS DO ESTOQUE==========\n");
             if(x == 0)
             {
                 printf("Nenhum produto cadastrado\n");
@@ -470,24 +470,24 @@ int main()
                 }
                 if(cont > 0)
                 {
-                    printf("MÈdia de estoque (produtos com histÛrico completo): %.2f\n", (float)soma/cont);
+                    printf("M√©dia de estoque (produtos com hist√≥rico completo): %.2f\n", (float)soma/cont);
                     printf("Estoque Normal: %.1f%%\n", normal*100.0/cont);
                     printf("Estoque Baixo: %.1f%%\n", baixo*100.0/cont);
                     printf("Sem Estoque: %.1f%%\n", semestoque*100.0/cont);
                 }
                 else
                 {
-                    printf("Nenhum produto com histÛrico completo (mÈdia e percentuais indisponÌveis)\n");
+                    printf("Nenhum produto com hist√≥rico completo (m√©dia e percentuais indispon√≠veis)\n");
                 }
                 printf("Maior estoque: ID %d - %s (%d unidades)\n", id[imaior], nome[imaior], estoqueatual[imaior]);
                 printf("Menor estoque: ID %d - %s (%d unidades)\n", id[imenor], nome[imenor], estoqueatual[imenor]);
                 printf("Valor total do estoque: R$ %.2f\n", valortotal);
-                printf("Produtos sem histÛrico: %d\n", semhistorico);
+                printf("Produtos sem hist√≥rico: %d\n", semhistorico);
             }
             break;
 
         case 7:
-            printf("=====VOC  ESCOLHEU MOSTRAR RANKING DOS PRODUTOS COM MAIOR ESTOQUE==========\n");
+            printf("=====VOC√ä ESCOLHEU MOSTRAR RANKING DOS PRODUTOS COM MAIOR ESTOQUE==========\n");
             cont = 0;
             for(i=0; i<x; i++)
             {
@@ -496,7 +496,7 @@ int main()
                 {
                     if(entradamensal[i][j] == -1)
                     {
-                        usado[i] = 1; // produto sem histÛrico completo fica fora do ranking
+                        usado[i] = 1; // produto sem hist√≥rico completo fica fora do ranking
                     }
                 }
                 if(usado[i] == 0)
@@ -506,7 +506,7 @@ int main()
             }
             if(cont == 0)
             {
-                printf("Nenhum produto com histÛrico completo\n");
+                printf("Nenhum produto com hist√≥rico completo\n");
             }
             else
             {
@@ -514,7 +514,7 @@ int main()
                 {
                     cont = 5;
                 }
-                for(k=0; k<cont; k++) // seleÁ„o: a cada passada pega o maior ainda n„o usado
+                for(k=0; k<cont; k++) // sele√ß√£o: a cada passada pega o maior ainda n√£o usado
                 {
                     melhor = -1;
                     for(i=0; i<x; i++)
@@ -524,18 +524,18 @@ int main()
                             melhor = i;
                         }
                     }
-                    printf("%d∫ - ID %d | %s | Estoque: %d\n", k+1, id[melhor], nome[melhor], estoqueatual[melhor]);
+                    printf("%d¬∫ - ID %d | %s | Estoque: %d\n", k+1, id[melhor], nome[melhor], estoqueatual[melhor]);
                     usado[melhor] = 1;
                 }
             }
             break;
 
         case 8:
-            printf("===================VOC  ESCOLHEU ENCERRAR O SISTEMA========================\n");
+            printf("===================VOC√ä ESCOLHEU ENCERRAR O SISTEMA========================\n");
             break;
 
         default:
-            printf("\nOpÁ„o inv·lida. Digite um n˙mero de 1 a 8\n");
+            printf("\nOp√ß√£o inv√°lida. Digite um n√∫mero de 1 a 8\n");
 
         }
     }
